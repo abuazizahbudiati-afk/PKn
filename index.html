@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aku Patuh Aturan - Pendidikan Pancasila Kelas III SD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-sky: #e0f2fe;
+      --bg-card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --success-dark: #15803d;
+      --danger: #dc2626;
+      --warning: #f59e0b;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Nunito", "Fredoka", sans-serif;
+      background: linear-gradient(180deg, #bae6fd 0%, #f0f9ff 45%, #dcfce7 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      font-size: 17px;
+      line-height: 1.55;
+    }
+
+    h1, h2, h3, .main-title, .menu-title {
+      font-family: "Fredoka", "Nunito", sans-serif;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* HALAMAN PEMBUKA */
+    .splash-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+      pointer-events: none;
+      animation: driftCloud 16s linear infinite alternate;
+    }
+
+    .cloud-1 {
+      width: 140px;
+      height: 46px;
+      top: 7%;
+      left: 6%;
+    }
+
+    .cloud-2 {
+      width: 180px;
+      height: 56px;
+      top: 15%;
+      right: 8%;
+      animation-delay: -6s;
+    }
+
+    @keyframes driftCloud {
+      from { transform: translateX(0); }
+      to { transform: translateX(28px); }
+    }
+
+    .top-audio-bar {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 10;
+    }
+
+    .splash-card {
+      width: 100%;
+      max-width: 620px;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      border: 4px solid #7dd3fc;
+      z-index: 2;
+    }
+
+    .badge-kurikulum {
+      display: inline-block;
+      background: #fef08a;
+      color: #854d0e;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .main-title {
+      margin: 4px 0;
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: #dc2626;
+      text-shadow: 2px 2px 0 #fef08a;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      margin: 0 0 16px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .hero-illustration {
+      max-width: 380px;
+      margin: 0 auto 18px;
+    }
+
+    .scene-svg {
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.15);
+    }
+
+    .character-float {
+      animation: gentleBounce 2.6s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .student-name-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 420px;
+      margin: 0 auto 20px;
+      text-align: left;
+    }
+
+    .student-name-box label {
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .student-name-box input {
+      min-height: 50px;
+      padding: 12px 16px;
+      font-size: 1.05rem;
+      font-family: inherit;
+      border: 3px solid #93c5fd;
+      border-radius: 14px;
+      outline: none;
+    }
+
+    .student-name-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+    }
+
+    /* TOMBOL & NAVIGASI */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.14s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-giant {
+      width: 100%;
+      max-width: 420px;
+      min-height: 60px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      border-radius: 18px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 22px;
+      min-height: 50px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 4px 0 var(--primary-dark);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      padding: 14px 22px;
+      min-height: 50px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 4px 0 var(--success-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text-main);
+      padding: 12px 18px;
+      min-height: 48px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    .btn-outline {
+      background: #eff6ff;
+      color: var(--primary-dark);
+      border: 2px solid #93c5fd;
+      padding: 11px 16px;
+      min-height: 48px;
+      border-radius: 14px;
+      font-weight: 800;
+    }
+
+    .btn-icon {
+      background: #fef08a;
+      color: #854d0e;
+      padding: 10px 16px;
+      min-height: 46px;
+      border-radius: 12px;
+      font-weight: 800;
+    }
+
+    .btn-pill, .btn-pill-sm {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 2px solid #93c5fd;
+      border-radius: 999px;
+      padding: 10px 16px;
+      min-height: 44px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    /* HEADER APLIKASI */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid #bae6fd;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-left, .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .header-student-info {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-student, .chip-class {
+      background: #f1f5f9;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .main-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    /* MENU UTAMA */
+    .section-banner {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      text-align: center;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      border-bottom: 5px solid #38bdf8;
+    }
+
+    .section-banner h2 {
+      margin: 0 0 6px;
+      font-size: 1.8rem;
+      color: var(--primary-dark);
+    }
+
+    .section-banner p {
+      margin: 0;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .menu-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 22px 18px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 158px;
+      box-shadow: var(--shadow);
+      border: 3px solid transparent;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .menu-emoji {
+      font-size: 2.2rem;
+    }
+
+    .menu-title {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .menu-desc {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .menu-blue { border-color: #60a5fa; background: #eff6ff; }
+    .menu-purple { border-color: #c084fc; background: #faf5ff; }
+    .menu-green { border-color: #4ade80; background: #f0fdf4; }
+    .menu-red { border-color: #f87171; background: #fef2f2; }
+    .menu-orange { border-color: #fb923c; background: #fff7ed; }
+    .menu-teal { border-color: #2dd4bf; background: #f0fdfa; }
+    .menu-pink { border-color: #f472b6; background: #fdf2f8; }
+    .menu-indigo { border-color: #818cf8; background: #eef2ff; }
+
+    /* PANEL KONTEN */
+    .card-panel {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      color: var(--primary-dark);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .guide-list, .objectives-list {
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .objectives-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .cp-box {
+      background: #fef9c3;
+      border-left: 6px solid #eab308;
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    /* MATERI PEMBELAJARAN */
+    .material-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 11px 16px;
+      min-height: 46px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      color: var(--text-main);
+      font-weight: 800;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .material-stage {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 20px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .material-hero-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      background: #e0f2fe;
+      padding: 18px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+
+    .material-big-icon {
+      font-size: 3.4rem;
+      background: #ffffff;
+      width: 82px;
+      height: 82px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .rule-examples-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .rule-item-card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .rule-item-card .emoji-badge {
+      font-size: 1.7rem;
+      flex-shrink: 0;
+    }
+
+    .rule-item-card strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #0f172a;
+    }
+
+    .rule-item-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .step-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .progress-indicator {
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    /* VIDEO */
+    .video-config-bar {
+      margin-bottom: 16px;
+    }
+
+    .video-input-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .video-input-group input {
+      flex: 1;
+      min-width: 240px;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid #93c5fd;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .video-frame-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #0f172a;
+      box-shadow: var(--shadow);
+    }
+
+    .video-frame-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* PERMAINAN INTERAKTIF */
+    .score-pill {
+      background: #fef08a;
+      color: #854d0e;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 1.1rem;
+    }
+
+    .game-selector {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .btn-game {
+      padding: 12px 16px;
+      min-height: 48px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .btn-game.active {
+      background: #ea580c;
+      color: #ffffff;
+    }
+
+    .game-board {
+      background: #fff7ed;
+      border: 3px solid #fed7aa;
+      border-radius: 18px;
+      padding: 20px;
+      min-height: 260px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .choice-card {
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 18px;
+      min-height: 110px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .choice-card:hover {
+      border-color: var(--primary);
+    }
+
+    .match-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-btn {
+      background: #ffffff;
+      border: 3px solid #94a3b8;
+      border-radius: 14px;
+      padding: 14px;
+      min-height: 58px;
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .match-btn.selected {
+      border-color: var(--primary);
+      background: #dbeafe;
+    }
+
+    .match-btn.matched {
+      border-color: var(--success);
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    /* KUIS EVALUASI */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .badge-pill {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+
+    .badge-gold {
+      background: #fef08a;
+      color: #854d0e;
+    }
+
+    .quiz-card {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .quiz-question-text {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 0 0 16px;
+    }
+
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 54px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+    }
+
+    .feedback-good {
+      background: #dcfce7;
+      border: 2px solid #4ade80;
+      color: #14532d;
+    }
+
+    .feedback-bad {
+      background: #fee2e2;
+      border: 2px solid #f87171;
+      color: #7f1d1d;
+    }
+
+    .quiz-controls {
+      margin-top: 16px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .result-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .stat-box strong {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+    }
+
+    .motivation-banner {
+      background: #fef9c3;
+      border: 2px solid #facc15;
+      border-radius: 16px;
+      padding: 16px 20px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .sync-status {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* REFLEKSI */
+    .reflection-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .reflection-item {
+      background: #fdf2f8;
+      border: 2px solid #fbcfe8;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .reflection-item p {
+      margin: 0 0 12px;
+      font-weight: 800;
+    }
+
+    .emoji-choices {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .emoji-btn {
+      min-height: 50px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 2px solid #f9a8d4;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .emoji-btn.selected {
+      background: #ec4899;
+      color: #ffffff;
+      border-color: #be185d;
+    }
+
+    /* PROFIL GURU */
+    .teacher-card {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      background: #eef2ff;
+      border: 2px solid #c7d2fe;
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .teacher-avatar {
+      font-size: 4rem;
+      background: #ffffff;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .teacher-details h3 {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+      color: #3730a3;
+    }
+
+    .teacher-details p {
+      margin: 6px 0;
+    }
+
+    /* CETAK */
+    .printable-only {
+      display: none;
+    }
+
+    @media print {
+      body * {
+        display: none !important;
+      }
+      #printable-report, #printable-report * {
+        display: block !important;
+      }
+      #printable-report {
+        padding: 24px;
+        font-family: Arial, sans-serif;
+        color: #000;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .card-panel {
+        padding: 16px;
+      }
+      .btn-primary, .btn-success, .btn-secondary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HALAMAN PEMBUKA -->
+  <section id="screen-splash" class="screen active splash-screen">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+
+    <div class="top-audio-bar">
+      <button id="btn-music-toggle" class="btn-pill" type="button" aria-pressed="true">
+        <span id="music-icon">🔊</span>
+        <span id="music-label">Musik: Aktif</span>
+      </button>
+    </div>
+
+    <div class="splash-card">
+      <div class="badge-kurikulum">Kurikulum Merdeka • Semester Ganjil</div>
+      <h1 class="main-title">AKU PATUH ATURAN</h1>
+      <p class="subtitle">Pendidikan Pancasila • Kelas III (Tiga) SD</p>
+
+      <div class="hero-illustration" aria-label="Ilustrasi siswa SD berseragam merah putih di lingkungan sekolah">
+        <svg viewBox="0 0 360 220" class="scene-svg" role="img" aria-label="Siswa berseragam merah putih dengan latar sekolah">
+          <rect x="0" y="0" width="360" height="165" rx="20" fill="#bae6fd" />
+          <rect x="0" y="150" width="360" height="70" fill="#86efac" />
+          <path d="M25 150 L25 75 L105 35 L185 75 L185 150 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="3" />
+          <polygon points="20,75 105,30 190,75" fill="#ef4444" />
+          <rect x="85" y="102" width="40" height="48" rx="6" fill="#92400e" />
+          <rect x="42" y="88" width="28" height="24" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+          <rect x="140" y="88" width="28" height="24" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+          <g class="character-float">
+            <circle cx="265" cy="84" r="24" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5" />
+            <path d="M241 78 Q265 52 289 78 Q282 66 265 66 Q248 66 241 78 Z" fill="#1e293b" />
+            <circle cx="257" cy="84" r="3" fill="#1e293b" />
+            <circle cx="273" cy="84" r="3" fill="#1e293b" />
+            <path d="M258 93 Q265 99 272 93" fill="none" stroke="#be123c" stroke-width="2.5" stroke-linecap="round" />
+            <rect x="245" y="108" width="40" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <polygon points="265,112 260,126 265,138 270,126" fill="#dc2626" />
+            <rect x="247" y="152" width="36" height="24" rx="5" fill="#dc2626" />
+            <rect x="252" y="176" width="8" height="20" fill="#fed7aa" />
+            <rect x="270" y="176" width="8" height="20" fill="#fed7aa" />
+            <ellipse cx="255" cy="198" rx="9" ry="5" fill="#1e293b" />
+            <ellipse cx="273" cy="198" rx="9" ry="5" fill="#1e293b" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="student-name-box">
+        <label for="student-name-input">Nama Lengkap Peserta Didik:</label>
+        <input id="student-name-input" type="text" placeholder="Contoh: Raka Pratama" maxlength="60" />
+      </div>
+
+      <button id="btn-start-learning" class="btn-primary btn-giant" type="button">
+        🚀 MULAI BELAJAR
+      </button>
+    </div>
+  </section>
+
+  <!-- LAYOUT UTAMA SETELAH MASUK -->
+  <div id="app-shell" class="app-shell hidden">
+    <header class="app-header">
+      <div class="header-left">
+        <button id="btn-home-menu" class="btn-icon" type="button" title="Kembali ke Menu Utama">
+          🏠 Menu Utama
+        </button>
+        <div class="header-student-info">
+          <span class="chip-student">👤 <strong id="display-student-name">Siswa Kelas III</strong></span>
+          <span class="chip-class">🏫 Kelas III SD</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="btn-header-sound" class="btn-pill-sm" type="button">
+          <span id="header-sound-icon">🔊</span>
+          <span id="header-sound-text">Suara: Aktif</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- B. MENU UTAMA -->
+      <section id="screen-menu" class="screen">
+        <div class="section-banner">
+          <h2>Menu Utama Pembelajaran</h2>
+          <p>Pilih kegiatan seru di bawah ini. Mari belajar menaati aturan dengan gembira!</p>
+        </div>
+
+        <div class="menu-grid">
+          <button class="menu-card menu-blue" data-target="guide" type="button">
+            <span class="menu-emoji">📖</span>
+            <span class="menu-title">1. Petunjuk Penggunaan</span>
+            <span class="menu-desc">Cara memakai aplikasi dengan mudah</span>
+          </button>
+
+          <button class="menu-card menu-purple" data-target="objectives" type="button">
+            <span class="menu-emoji">🎯</span>
+            <span class="menu-title">2. Tujuan Pembelajaran</span>
+            <span class="menu-desc">Hal hebat yang akan kamu kuasai</span>
+          </button>
+
+          <button class="menu-card menu-green" data-target="materials" type="button">
+            <span class="menu-emoji">📚</span>
+            <span class="menu-title">3. Materi Pembelajaran</span>
+            <span class="menu-desc">Pengertian, contoh, manfaat &amp; akibat</span>
+          </button>
+
+          <button class="menu-card menu-red" data-target="video" type="button">
+            <span class="menu-emoji">🎬</span>
+            <span class="menu-title">4. Video Pembelajaran</span>
+            <span class="menu-desc">Tonton kisah seru tentang aturan</span>
+          </button>
+
+          <button class="menu-card menu-orange" data-target="games" type="button">
+            <span class="menu-emoji">🎮</span>
+            <span class="menu-title">5. Permainan Interaktif</span>
+            <span class="menu-desc">3 game seru penuh bintang &amp; skor</span>
+          </button>
+
+          <button class="menu-card menu-teal" data-target="quiz" type="button">
+            <span class="menu-emoji">📝</span>
+            <span class="menu-title">6. Kuis Evaluasi</span>
+            <span class="menu-desc">15 soal menantang untuk menguji diri</span>
+          </button>
+
+          <button class="menu-card menu-pink" data-target="reflection" type="button">
+            <span class="menu-emoji">💭</span>
+            <span class="menu-title">7. Refleksi Pembelajaran</span>
+            <span class="menu-desc">Ceritakan sikapmu hari ini</span>
+          </button>
+
+          <button class="menu-card menu-indigo" data-target="profile" type="button">
+            <span class="menu-emoji">👨‍🏫</span>
+            <span class="menu-title">8. Profil Guru</span>
+            <span class="menu-desc">Identitas guru pengampu kelas</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 1. PETUNJUK PENGGUNAAN -->
+      <section id="screen-guide" class="screen card-panel">
+        <div class="panel-header">
+          <h2>📖 Petunjuk Penggunaan</h2>
+          <button class="btn-secondary btn-back-menu" type="button">← Kembali ke Menu</button>
+        </div>
+        <ol class="guide-list">
+          <li><strong>Isi Nama:</strong> Masukkan namamu di halaman pembuka lalu tekan tombol <em>MULAI BELAJAR</em>.</li>
+          <li><strong>Pelajari Materi:</strong> Buka menu <em>Materi Pembelajaran</em> dan tekan tombol <em>Lanjut</em> atau <em>Kembali</em> untuk membaca 4 bagian materi.</li>
+          <li><strong>Tonton Video &amp; Bermain:</strong> Saksikan video pembelajaran dan mainkan 3 permainan seru untuk mengumpulkan poin.</li>
+          <li><strong>Kerjakan Kuis &amp; Refleksi:</strong> Jawab 15 soal kuis satu per satu, isi refleksi dengan emoji, lalu kirim hasil ke Google Spreadsheet atau cetak laporan.</li>
+          <li><strong>Buka Dokumen Materi:</strong> Klik tombol <em>Buka Materi Google Docs</em> kapan saja untuk membaca ringkasan materi resmi.</li>
+        </ol>
+        <div class="action-row">
+          <button id="btn-open-docs-guide" class="btn-primary" type="button">📄 Buka Materi Google Docs</button>
+          <button class="btn-success" data-target="materials" type="button">Mulai Baca Materi →</button>
+        </div>
+      </section>
+
+      <!-- 2. TUJUAN PEMBELAJARAN -->
+      <section id="screen-objectives" class="screen card-panel">
+        <div class="panel-header">
+          <h2>🎯 Tujuan Pembelajaran</h2>
+          <button class="btn-secondary btn-back-menu" type="button">← Kembali ke Menu</button>
+        </div>
+        <div class="cp-box">
+          <strong>Capaian Pembelajaran (CP):</strong>
+          <p>"Peserta didik memahami aturan di sekolah."</p>
+        </div>
+        <ul class="objectives-list">
+          <li>✅ Peserta didik dapat menjelaskan <strong>pengertian aturan</strong>.</li>
+          <li>✅ Peserta didik dapat menyebutkan <strong>contoh aturan di sekolah</strong>.</li>
+          <li>✅ Peserta didik dapat menjelaskan <strong>manfaat mematuhi aturan sekolah</strong>.</li>
+          <li>✅ Peserta didik dapat <strong>membedakan perilaku patuh dan tidak patuh</strong> terhadap aturan.</li>
+          <li>✅ Peserta didik dapat menunjukkan <strong>sikap disiplin dan tanggung jawab</strong> dalam menaati aturan sekolah.</li>
+        </ul>
+      </section>
+
+      <!-- 3. MATERI PEMBELAJARAN -->
+      <section id="screen-materials" class="screen card-panel">
+        <div class="panel-header">
+          <h2>📚 Materi Pembelajaran</h2>
+          <div class="header-actions">
+            <button id="btn-open-docs-material" class="btn-outline" type="button">📄 Buka Materi Google Docs</button>
+            <button class="btn-secondary btn-back-menu" type="button">← Menu Utama</button>
+          </div>
+        </div>
+
+        <div class="material-tabs" role="tablist">
+          <button class="tab-btn active" data-mat-index="0" type="button">1. Pengertian</button>
+          <button class="tab-btn" data-mat-index="1" type="button">2. Contoh Aturan</button>
+          <button class="tab-btn" data-mat-index="2" type="button">3. Manfaat</button>
+          <button class="tab-btn" data-mat-index="3" type="button">4. Akibat Pelanggaran</button>
+        </div>
+
+        <div id="material-stage" class="material-stage"></div>
+
+        <div class="step-nav-bar">
+          <button id="btn-mat-prev" class="btn-secondary" type="button">⬅️ Kembali</button>
+          <span id="mat-progress-text" class="progress-indicator">Materi 1 dari 4</span>
+          <button id="btn-mat-next" class="btn-primary" type="button">Lanjut ➡️</button>
+        </div>
+      </section>
+
+      <!-- 4. VIDEO PEMBELAJARAN -->
+      <section id="screen-video" class="screen card-panel">
+        <div class="panel-header">
+          <h2>🎬 Video Pembelajaran</h2>
+          <button class="btn-secondary btn-back-menu" type="button">← Kembali ke Menu</button>
+        </div>
+        <p class="lead-text">Tonton video tentang pentingnya menaati aturan di sekolah. Guru juga dapat mengganti tautan YouTube langsung di bawah ini.</p>
+
+        <div class="video-config-bar">
+          <label for="youtube-url-input">Tautan Video YouTube:</label>
+          <div class="video-input-group">
+            <input id="youtube-url-input" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+            <button id="btn-load-youtube" class="btn-primary" type="button">Putar Video</button>
+          </div>
+        </div>
+
+        <div class="video-frame-wrapper">
+          <iframe
+            id="youtube-player-frame"
+            src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+            title="Video Pembelajaran Aturan di Sekolah"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+
+      <!-- 5. PERMAINAN INTERAKTIF -->
+      <section id="screen-games" class="screen card-panel">
+        <div class="panel-header">
+          <h2>🎮 Permainan Interaktif</h2>
+          <div class="score-pill">⭐ Skor Game: <span id="game-score">0</span></div>
+          <button class="btn-secondary btn-back-menu" type="button">← Menu Utama</button>
+        </div>
+
+        <div class="game-selector">
+          <button class="btn-game active" data-game="tf" type="button">1. Benar atau Salah</button>
+          <button class="btn-game" data-game="pick" type="button">2. Pilih Perilaku yang Benar</button>
+          <button class="btn-game" data-game="match" type="button">3. Pasangkan Gambar</button>
+        </div>
+
+        <div id="game-board" class="game-board"></div>
+      </section>
+
+      <!-- 6. KUIS EVALUASI (15 SOAL) -->
+      <section id="screen-quiz" class="screen card-panel">
+        <div class="panel-header">
+          <h2>📝 Kuis Evaluasi (15 Soal)</h2>
+          <button class="btn-secondary btn-back-menu" type="button">← Menu Utama</button>
+        </div>
+
+        <div id="quiz-question-view">
+          <div class="quiz-meta">
+            <span id="quiz-counter" class="badge-pill">Soal 1 / 15</span>
+            <span id="quiz-score-live" class="badge-pill badge-gold">Benar: 0 | Salah: 0</span>
+          </div>
+
+          <div id="quiz-question-card" class="quiz-card"></div>
+
+          <div id="quiz-feedback" class="feedback-box hidden" role="live"></div>
+
+          <div class="quiz-controls">
+            <button id="btn-quiz-next" class="btn-primary hidden" type="button">Soal Berikutnya ➡️</button>
+          </div>
+        </div>
+
+        <div id="quiz-result-view" class="quiz-result hidden">
+          <h3>🎉 Hasil Kuis Evaluasi</h3>
+          <div class="result-summary-grid">
+            <div class="stat-box stat-score">
+              <span>Nilai Akhir (0–100)</span>
+              <strong id="final-score-value">0</strong>
+            </div>
+            <div class="stat-box stat-correct">
+              <span>Jawaban Benar</span>
+              <strong id="final-correct-count">0</strong>
+            </div>
+            <div class="stat-box stat-wrong">
+              <span>Jawaban Salah</span>
+              <strong id="final-wrong-count">0</strong>
+            </div>
+            <div class="stat-box stat-predicate">
+              <span>Predikat</span>
+              <strong id="final-predicate">-</strong>
+            </div>
+          </div>
+
+          <div id="final-motivation-box" class="motivation-banner"></div>
+
+          <div id="sync-status-box" class="sync-status hidden"></div>
+
+          <div class="action-row wrap-actions">
+            <button id="btn-send-spreadsheet" class="btn-success" type="button">☁️ Kirim Nilai ke Google Spreadsheet</button>
+            <button id="btn-print-result" class="btn-primary" type="button">🖨️ Cetak / Simpan Hasil (PDF)</button>
+            <button id="btn-open-docs-result" class="btn-outline" type="button">📄 Buka Google Docs</button>
+            <button id="btn-retry-quiz" class="btn-secondary" type="button">🔄 Ulangi Kuis</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. REFLEKSI PEMBELAJARAN -->
+      <section id="screen-reflection" class="screen card-panel">
+        <div class="panel-header">
+          <h2>💭 Refleksi Pembelajaran</h2>
+          <button class="btn-secondary btn-back-menu" type="button">← Kembali ke Menu</button>
+        </div>
+        <p class="lead-text">Jawab pertanyaan berikut dengan jujur menggunakan tombol emoji yang sesuai dengan dirimu!</p>
+
+        <div id="reflection-questions" class="reflection-list"></div>
+
+        <div id="reflection-saved-msg" class="feedback-box feedback-good hidden"></div>
+
+        <div class="action-row">
+          <button id="btn-save-reflection" class="btn-primary" type="button">💾 Simpan Refleksi</button>
+          <button id="btn-send-reflection-sheet" class="btn-success" type="button">☁️ Kirim Refleksi ke Google Spreadsheet</button>
+        </div>
+      </section>
+
+      <!-- 8. PROFIL GURU -->
+      <section id="screen-profile" class="screen card-panel">
+        <div class="panel-header">
+          <h2>👨‍🏫 Profil Guru</h2>
+          <button class="btn-secondary btn-back-menu" type="button">← Kembali ke Menu</button>
+        </div>
+        <div class="teacher-card">
+          <div class="teacher-avatar">👨‍🏫</div>
+          <div class="teacher-details">
+            <h3>BUDI SANTOSO, S.Pd., Gr.</h3>
+            <p><strong>Mata Pelajaran:</strong> Pendidikan Pancasila dan Kewarganegaraan</p>
+            <p><strong>Kelas:</strong> III SD (Semester Ganjil)</p>
+            <p><strong>Pesan Guru:</strong> "Anak-anak hebat kelas III, menaati aturan adalah tanda anak yang disiplin, peduli, dan bertanggung jawab."</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- AREA CETAK HASIL EVALUASI -->
+  <div id="printable-report" class="printable-only">
+    <h2>LAPORAN HASIL BELAJAR - AKU PATUH ATURAN</h2>
+    <p><strong>Nama Peserta Didik:</strong> <span id="print-student-name">-</span></p>
+    <p><strong>Kelas:</strong> III SD | <strong>Guru:</strong> BUDI SANTOSO, S.Pd., Gr.</p>
+    <p><strong>Tanggal:</strong> <span id="print-date">-</span></p>
+    <hr />
+    <p><strong>Nilai Kuis (0–100):</strong> <span id="print-score">-</span> (<span id="print-predicate">-</span>)</p>
+    <p><strong>Benar:</strong> <span id="print-correct">-</span> | <strong>Salah:</strong> <span id="print-wrong">-</span></p>
+    <p><strong>Pesan Motivasi:</strong> <span id="print-motivation">-</span></p>
+    <h3>Ringkasan Refleksi:</h3>
+    <ul id="print-reflection-list"></ul>
+  </div>
+
+  <script>
+    /* KONFIGURASI GOOGLE WORKSPACE (GANTI SESUAI URL ASLI MILIK ANDA) */
+    const APP_CONFIG = {
+      googleDocsUrl: "https://docs.google.com/document/d/GANTI_DENGAN_ID_GOOGLE_DOCS_ANDA/edit",
+      googleAppsScriptWebAppUrl: "https://script.google.com/macros/s/GANTI_DENGAN_URL_WEB_APP_ANDA/exec",
+      className: "III SD",
+      teacherName: "BUDI SANTOSO, S.Pd., Gr."
+    };
+
+    /* EFEK SUARA & MUSIK PEMBUKA */
+    const AudioEngine = {
+      ctx: null,
+      soundEnabled: true,
+      musicEnabled: true,
+      musicTimer: null,
+      noteStep: 0,
+
+      ensureContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+      },
+
+      playTone(freq, duration = 0.16, type = "sine", volume = 0.12) {
+        if (!this.soundEnabled) return;
+        this.ensureContext();
+        if (!this.ctx) return;
+
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+
+        gain.gain.setValueAtTime(volume, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        osc.stop(this.ctx.currentTime + duration);
+      },
+
+      playClick() {
+        this.playTone(520, 0.08, "triangle", 0.08);
+      },
+
+      playCorrect() {
+        this.playTone(523.25, 0.12, "triangle", 0.14);
+        setTimeout(() => this.playTone(659.25, 0.12, "triangle", 0.14), 100);
+        setTimeout(() => this.playTone(783.99, 0.22, "triangle", 0.16), 200);
+      },
+
+      playWrong() {
+        this.playTone(260, 0.16, "sawtooth", 0.09);
+        setTimeout(() => this.playTone(210, 0.22, "sawtooth", 0.09), 140);
+      },
+
+      startBackgroundMusic() {
+        this.stopBackgroundMusic();
+        if (!this.musicEnabled) return;
+        const melody = [523.25, 587.33, 659.25, 783.99, 659.25, 587.33];
+        this.musicTimer = setInterval(() => {
+          if (!this.musicEnabled || !this.soundEnabled) return;
+          const freq = melody[this.noteStep % melody.length];
+          this.playTone(freq, 0.18, "sine", 0.035);
+          this.noteStep += 1;
+        }, 650);
+      },
+
+      stopBackgroundMusic() {
+        if (this.musicTimer) {
+          clearInterval(this.musicTimer);
+          this.musicTimer = null;
+        }
+      }
+    };
+
+    /* DATA MATERI PEMBELAJARAN */
+    const MATERIALS = [
+      {
+        title: "Materi 1: Pengertian Aturan",
+        icon: "📏",
+        summary: "Aturan adalah petunjuk atau tata tertib yang dibuat agar kegiatan bersama berjalan aman, tertib, dan rukun. Di sekolah, aturan harus ditaati oleh semua warga sekolah.",
+        items: [
+          { emoji: "🤝", title: "Untuk Kebaikan Bersama", desc: "Aturan membantu kita saling menghargai dan hidup rukun di sekolah." },
+          { emoji: "🧭", title: "Pedoman Bersikap", desc: "Aturan memberi tahu kita mana perbuatan yang boleh dan tidak boleh dilakukan." }
+        ]
+      },
+      {
+        title: "Materi 2: Contoh Aturan di Sekolah",
+        icon: "🏫",
+        summary: "Berikut adalah contoh aturan penting yang berlaku di lingkungan sekolah kita:",
+        items: [
+          { emoji: "⏰", title: "Datang ke sekolah tepat waktu", desc: "Tiba sebelum bel masuk berbunyi agar tidak tertinggal pelajaran." },
+          { emoji: "👔", title: "Memakai seragam sesuai ketentuan", desc: "Mengenakan seragam bersih dan rapi, seperti merah putih atau batik sesuai jadwal." },
+          { emoji: "🙏", title: "Berdoa sebelum belajar", desc: "Berdoa bersama sebelum memulai pelajaran agar diberi kemudahan dan berkah." },
+          { emoji: "👂", title: "Mendengarkan guru ketika menjelaskan", desc: "Memperhatikan penjelasan guru dengan tenang dan penuh rasa hormat." },
+          { emoji: "✋", title: "Mengangkat tangan sebelum berbicara", desc: "Mengacungkan tangan dan menunggu giliran saat ingin bertanya atau menjawab." },
+          { emoji: "🧹", title: "Menjaga kebersihan kelas", desc: "Membuang sampah pada tempatnya dan merapikan meja serta kursi." },
+          { emoji: "🤗", title: "Tidak mengganggu teman", desc: "Bersikap ramah, tidak mengejek, dan tidak memukul teman." },
+          { emoji: "🧽", title: "Melaksanakan piket kelas", desc: "Menyapu lantai, menghapus papan tulis, dan merapikan kelas sesuai jadwal piket." },
+          { emoji: "✏️", title: "Mengerjakan tugas dengan tanggung jawab", desc: "Menyelesaikan tugas sekolah dengan sungguh-sungguh dan tepat waktu." },
+          { emoji: "📋", title: "Mematuhi tata tertib sekolah", desc: "Menaati seluruh peraturan sekolah, termasuk saat upacara dan istirahat." }
+        ]
+      },
+      {
+        title: "Materi 3: Manfaat Mematuhi Aturan",
+        icon: "🌟",
+        summary: "Ketika kita rajin mematuhi aturan, banyak hal baik yang akan kita rasakan:",
+        items: [
+          { emoji: "📚", title: "Kegiatan belajar menjadi tertib", desc: "Suasana belajar tenang sehingga pelajaran lebih mudah dipahami." },
+          { emoji: "😊", title: "Suasana kelas menjadi nyaman", desc: "Ruang kelas terasa sejuk, teratur, dan menyenangkan untuk belajar." },
+          { emoji: "🌿", title: "Lingkungan sekolah menjadi bersih", desc: "Tidak ada sampah berserakan di kelas maupun di halaman sekolah." },
+          { emoji: "💞", title: "Hubungan dengan teman menjadi harmonis", desc: "Semua teman saling menyayangi dan bermain dengan rukun." },
+          { emoji: "🏅", title: "Menjadi anak disiplin dan bertanggung jawab", desc: "Terbiasa mengatur waktu dan menyelesaikan kewajiban dengan baik." }
+        ]
+      },
+      {
+        title: "Materi 4: Akibat Tidak Mematuhi Aturan",
+        icon: "⚠️",
+        summary: "Melanggar aturan dapat merugikan diri sendiri maupun orang lain. Mari kenali akibatnya:",
+        items: [
+          { emoji: "🏃", title: "Terlambat & Ketinggalan Pelajaran", desc: "Datang terlambat membuat kita ketinggalan penjelasan awal dari guru." },
+          { emoji: "🗑️", title: "Kelas Kotor & Tidak Nyaman", desc: "Membuang sampah sembarangan membuat kelas bau dan mengundang lalat." },
+          { emoji: "😢", title: "Teman Merasa Sedih atau Kesal", desc: "Mengganggu teman atau ribut saat belajar membuat suasana tidak rukun." },
+          { emoji: "📌", title: "Mendapat Teguran atau Konsekuensi", desc: "Pelanggaran aturan akan mendapat nasihat atau tugas perbaikan dari guru." }
+        ]
+      }
+    ];
+
+    /* DATA 15 SOAL KUIS */
+    const QUIZ_QUESTIONS = [
+      { q: "1. Apa yang dimaksud dengan aturan di sekolah?", options: ["Permainan bebas saat jam istirahat", "Petunjuk atau tata tertib yang harus ditaati warga sekolah", "Hukuman yang diberikan setiap hari", "Pelajaran tambahan setelah pulang sekolah"], answer: 1, explanation: "Aturan adalah petunjuk atau tata tertib yang mengatur sikap agar kegiatan di sekolah berjalan tertib." },
+      { q: "2. Bel masuk berbunyi pukul 07.00. Sikap yang patuh aturan adalah...", options: ["Mampir bermain di warung dulu", "Datang ke sekolah tepat waktu sebelum bel berbunyi", "Tidur lagi di rumah", "Berjalan santai dan tiba pukul 08.00"], answer: 1, explanation: "Datang tepat waktu menunjukkan sikap disiplin dan menghargai waktu belajar." },
+      { q: "3. Pakaian yang sebaiknya digunakan saat upacara bendera hari Senin adalah...", options: ["Baju tidur", "Seragam olahraga bebas", "Seragam merah putih lengkap dan rapi", "Kaus oblong tanpa sepatu"], answer: 2, explanation: "Memakai seragam merah putih lengkap dan rapi sesuai ketentuan tata tertib sekolah." },
+      { q: "4. Sebelum memulai pelajaran di kelas, seluruh siswa sebaiknya...", options: ["Berdoa bersama terlebih dahulu", "Makan bekal di meja", "Berlari mengelilingi kelas", "Menyalakan ponsel"], answer: 0, explanation: "Berdoa sebelum belajar adalah kebiasaan baik yang menumbuhkan sikap religius dan tertib." },
+      { q: "5. Ketika guru sedang menjelaskan materi di depan kelas, sikap kita adalah...", options: ["Mengobrol keras dengan teman sebangku", "Mendengarkan guru dengan saksama", "Mencoret-coret meja teman", "Keluar kelas tanpa izin"], answer: 1, explanation: "Mendengarkan guru saat menjelaskan membantu kita memahami pelajaran dan menghormati guru." },
+      { q: "6. Apa yang harus kamu lakukan jika ingin bertanya atau menjawab pertanyaan di kelas?", options: ["Langsung berteriak keras", "Mengangkat tangan terlebih dahulu dan menunggu giliran", "Menutup telinga teman", "Menyembunyikan buku"], answer: 1, explanation: "Mengangkat tangan sebelum berbicara membuat suasana diskusi kelas tetap tertib." },
+      { q: "7. Cara menjaga kebersihan kelas yang benar adalah...", options: ["Membuang bungkus jajanan ke kolong meja", "Membuang sampah pada tempat sampah", "Melempar kertas ke luar jendela", "Membiarkan lantai berdebu"], answer: 1, explanation: "Membuang sampah pada tempatnya menjaga kelas tetap bersih dan sehat." },
+      { q: "8. Sikap yang menunjukkan tidak mengganggu teman di sekolah adalah...", options: ["Mengejek nama orang tua teman", "Menyembunyikan pensil teman", "Bermain bersama dengan rukun dan sopan", "Mendorong teman saat antre"], answer: 2, explanation: "Bermain dengan rukun dan sopan membuat hubungan dengan teman menjadi harmonis." },
+      { q: "9. Rudi mendapat jadwal piket hari Rabu. Tugas piket Rudi adalah...", options: ["Membantu membersihkan dan merapikan kelas sesuai jadwal", "Pulang lebih awal sebelum kelas selesai", "Meminta teman lain mengerjakan seluruh piketnya", "Bersembunyi di perpustakaan"], answer: 0, explanation: "Melaksanakan piket kelas sesuai jadwal adalah bentuk tanggung jawab bersama." },
+      { q: "10. Ketika diberi tugas PR oleh guru, sikap bertanggung jawab ditunjukkan dengan...", options: ["Mengerjakan tugas dengan sungguh-sungguh dan tepat waktu", "Menyalin pekerjaan teman tanpa berpikir", "Merobek buku tugas", "Melupakannya tanpa alasan"], answer: 0, explanation: "Mengerjakan tugas dengan tanggung jawab melatih kemandirian dan kejujuran." },
+      { q: "11. Salah satu manfaat mematuhi aturan sekolah adalah...", options: ["Kelas menjadi berantakan", "Kegiatan belajar menjadi tertib dan nyaman", "Teman-teman saling bermusuhan", "Waktu belajar terbuang percuma"], answer: 1, explanation: "Aturan yang ditaati membuat kegiatan belajar berjalan tertib dan suasana kelas nyaman." },
+      { q: "12. Jika semua siswa mematuhi aturan kebersihan, maka lingkungan sekolah akan...", options: ["Penuh sampah plastik", "Terlihat bersih, asri, dan menyehatkan", "Gelap dan berisik", "Sulit dilalui"], answer: 1, explanation: "Lingkungan sekolah yang bersih membuat semua warga sekolah merasa nyaman." },
+      { q: "13. Apa akibat jika seorang siswa sering datang terlambat ke sekolah?", options: ["Mendapat piala kedisiplinan", "Ketinggalan pelajaran dan mendapat teguran", "Pulang paling cepat", "Tidak perlu mengikuti upacara"], answer: 1, explanation: "Datang terlambat dapat membuat siswa ketinggalan pelajaran dan ditegur guru." },
+      { q: "14. Manakah perilaku di bawah ini yang termasuk TIDAK PATUH aturan sekolah?", options: ["Antre dengan tertib saat membeli makanan di kantin", "Memakai topi saat upacara", "Mencoret-coret dinding kelas", "Memberi salam saat bertemu guru"], answer: 2, explanation: "Mencoret-coret dinding kelas merusak fasilitas sekolah dan melanggar tata tertib." },
+      { q: "15. Sikap apa yang perlu kita biasakan agar menjadi anak yang patuh aturan?", options: ["Disiplin dan bertanggung jawab setiap hari", "Menunggu diperintah baru bergerak", "Menyalahkan teman saat berbuat salah", "Hanya patuh saat diawasi"], answer: 0, explanation: "Sikap disiplin dan tanggung jawab perlu dibiasakan setiap hari, baik dilihat maupun tidak." }
+    ];
+
+    /* DATA REFLEKSI */
+    const REFLECTION_ITEMS = [
+      { id: "r1", question: "1. Apakah saya sudah memahami aturan di sekolah?", choices: [{ label: "😄 Sudah Sangat Paham", value: "Sudah Sangat Paham" }, { label: "🙂 Cukup Paham", value: "Cukup Paham" }, { label: "😐 Masih Belajar", value: "Masih Belajar" }] },
+      { id: "r2", question: "2. Apakah saya sudah datang tepat waktu?", choices: [{ label: "⏰ Selalu Tepat Waktu", value: "Selalu Tepat Waktu" }, { label: "🙂 Kadang Terlambat", value: "Kadang Terlambat" }, { label: "😅 Sering Terlambat", value: "Sering Terlambat" }] },
+      { id: "r3", question: "3. Apakah saya sudah menjaga kebersihan kelas?", choices: [{ label: "🧹 Selalu Menjaga", value: "Selalu Menjaga" }, { label: "🙂 Sering Menjaga", value: "Sering Menjaga" }, { label: "😟 Perlu Diingatkan", value: "Perlu Diingatkan" }] },
+      { id: "r4", question: "4. Apakah saya akan lebih disiplin dalam menaati aturan?", choices: [{ label: "💪 Ya, Pasti Lebih Disiplin!", value: "Ya, Pasti Lebih Disiplin!" }, { label: "👍 Akan Berusaha", value: "Akan Berusaha" }, { label: "🤔 Belum Yakin", value: "Belum Yakin" }] }
+    ];
+
+    const state = {
+      studentName: "Siswa Kelas III",
+      currentMaterialIndex: 0,
+      gameScore: 0,
+      currentGame: "tf",
+      tfIndex: 0,
+      pickIndex: 0,
+      selectedMatchLeft: null,
+      matchedPairs: [],
+      quizIndex: 0,
+      quizCorrect: 0,
+      quizWrong: 0,
+      quizAnswers: [],
+      reflections: {}
+    };
+
+    function showScreen(screenId) {
+      AudioEngine.playClick();
+      document.querySelectorAll(".app-shell .screen").forEach((el) => el.classList.add("hidden"));
+      const target = document.getElementById(`screen-${screenId}`);
+      if (target) {
+        target.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function updateSoundButtons() {
+      const active = AudioEngine.soundEnabled && AudioEngine.musicEnabled;
+      const musicLabel = document.getElementById("music-label");
+      const musicIcon = document.getElementById("music-icon");
+      const headerIcon = document.getElementById("header-sound-icon");
+      const headerText = document.getElementById("header-sound-text");
+
+      if (musicLabel && musicIcon) {
+        musicLabel.textContent = AudioEngine.musicEnabled ? "Musik: Aktif" : "Musik: Nonaktif";
+        musicIcon.textContent = AudioEngine.musicEnabled ? "🔊" : "🔇";
+      }
+      if (headerIcon && headerText) {
+        headerIcon.textContent = active ? "🔊" : "🔇";
+        headerText.textContent = active ? "Suara: Aktif" : "Suara: Nonaktif";
+      }
+    }
+
+    function openGoogleDocs() {
+      AudioEngine.playClick();
+      const url = APP_CONFIG.googleDocsUrl;
+      if (!url || url.includes("GANTI_DENGAN_ID_GOOGLE_DOCS_ANDA")) {
+        alert("URL Google Docs belum diatur pada APP_CONFIG.googleDocsUrl.");
+        return;
+      }
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function renderMaterial(index) {
+      state.currentMaterialIndex = index;
+      const mat = MATERIALS[index];
+      const stage = document.getElementById("material-stage");
+      const progressEl = document.getElementById("mat-progress-text");
+
+      document.querySelectorAll(".tab-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === index);
+      });
+
+      const cardsHtml = mat.items
+        .map((item) => `<div class="rule-item-card"><span class="emoji-badge">${item.emoji}</span><div><strong>${item.title}</strong><p>${item.desc}</p></div></div>`)
+        .join("");
+
+      stage.innerHTML = `<div class="material-hero-banner"><div class="material-big-icon">${mat.icon}</div><div><h3>${mat.title}</h3><p>${mat.summary}</p></div></div><div class="rule-examples-grid">${cardsHtml}</div>`;
+      progressEl.textContent = `Materi ${index + 1} dari ${MATERIALS.length}`;
+      document.getElementById("btn-mat-prev").disabled = index === 0;
+      document.getElementById("btn-mat-next").textContent = index === MATERIALS.length - 1 ? "Selesai Materi ✅" : "Lanjut ➡️";
+    }
+
+    function extractYouTubeId(url) {
+      const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/;
+      const match = url.match(regExp);
+      return match ? match[1] : null;
+    }
+
+    function loadYouTubeVideo() {
+      AudioEngine.playClick();
+      const input = document.getElementById("youtube-url-input").value.trim();
+      const videoId = extractYouTubeId(input);
+      if (!videoId) {
+        alert("Masukkan tautan YouTube yang valid, misalnya https://www.youtube.com/watch?v=...");
+        return;
+      }
+      document.getElementById("youtube-player-frame").src = `https://www.youtube.com/embed/${videoId}`;
+    }
+
+    const TF_ITEMS = [
+      { text: "Mengangkat tangan sebelum berbicara di kelas", emoji: "✋", isTrue: true },
+      { text: "Membuang sampah sembarangan di halaman sekolah", emoji: "🗑️", isTrue: false },
+      { text: "Melaksanakan piket menyapu kelas sesuai jadwal", emoji: "🧹", isTrue: true },
+      { text: "Mengejek dan mengganggu teman saat belajar", emoji: "😜", isTrue: false }
+    ];
+
+    const PICK_ROUNDS = [
+      {
+        prompt: "Manakah perilaku yang PATUH pada aturan di sekolah?",
+        choices: [
+          { label: "Datang tepat waktu & berdoa", emoji: "⏰🙏", correct: true },
+          { label: "Berlari & ribut saat guru mengajar", emoji: "🏃🔊", correct: false },
+          { label: "Membuang sampah di kolong meja", emoji: "🗑️❌", correct: false }
+        ]
+      },
+      {
+        prompt: "Pilih perilaku yang menjaga ketertiban kelas!",
+        choices: [
+          { label: "Mencoret-coret meja kelas", emoji: "🖍️🚫", correct: false },
+          { label: "Mengerjakan tugas dengan tanggung jawab", emoji: "✏️⭐", correct: true },
+          { label: "Merebut mainan teman dengan paksa", emoji: "😠🚫", correct: false }
+        ]
+      }
+    ];
+
+    const MATCH_PAIRS = [
+      { id: "p1", left: "⏰ Siswa tiba pukul 06.45", right: "Datang ke sekolah tepat waktu" },
+      { id: "p2", left: "🧹 Menyapu lantai setelah pulang", right: "Melaksanakan piket kelas" },
+      { id: "p3", left: "✋ Mengacungkan jari saat bertanya", right: "Mengangkat tangan sebelum bicara" }
+    ];
+
+    function addGameScore(points) {
+      state.gameScore += points;
+      document.getElementById("game-score").textContent = state.gameScore;
+    }
+
+    function renderGameBoard() {
+      const board = document.getElementById("game-board");
+      document.querySelectorAll(".btn-game").forEach((b) => b.classList.toggle("active", b.dataset.game === state.currentGame));
+
+      if (state.currentGame === "tf") {
+        const item = TF_ITEMS[state.tfIndex % TF_ITEMS.length];
+        board.innerHTML = `
+          <h3>Permainan 1: Benar atau Salah?</h3>
+          <div class="choice-card" style="margin:14px auto; max-width:520px;"><div style="font-size:2.4rem;">${item.emoji}</div><div>${item.text}</div></div>
+          <div class="choice-grid" style="max-width:460px; margin:0 auto;">
+            <button id="btn-tf-true" class="btn-success" type="button">✅ BENAR (Patuh)</button>
+            <button id="btn-tf-false" class="btn-primary" style="background:#dc2626; box-shadow:0 4px 0 #991b1b;" type="button">❌ SALAH (Tidak Patuh)</button>
+          </div>
+          <div id="game-feedback" class="feedback-box hidden"></div>`;
+
+        const handleAnswer = (userChoice) => {
+          const fb = document.getElementById("game-feedback");
+          fb.classList.remove("hidden");
+          if (userChoice === item.isTrue) {
+            AudioEngine.playCorrect();
+            addGameScore(10);
+            fb.className = "feedback-box feedback-good";
+            fb.textContent = "Hebat! Jawabanmu tepat (+10 poin).";
+          } else {
+            AudioEngine.playWrong();
+            fb.className = "feedback-box feedback-bad";
+            fb.textContent = "Kurang tepat, yuk coba soal berikutnya!";
+          }
+          setTimeout(() => {
+            state.tfIndex += 1;
+            renderGameBoard();
+          }, 1100);
+        };
+
+        document.getElementById("btn-tf-true").onclick = () => handleAnswer(true);
+        document.getElementById("btn-tf-false").onclick = () => handleAnswer(false);
+      } else if (state.currentGame === "pick") {
+        const round = PICK_ROUNDS[state.pickIndex % PICK_ROUNDS.length];
+        board.innerHTML = `
+          <h3>Permainan 2: Pilih Perilaku yang Benar</h3>
+          <p><strong>${round.prompt}</strong></p>
+          <div class="choice-grid">
+            ${round.choices.map((c, idx) => `<button class="choice-card pick-option-btn" data-idx="${idx}" type="button"><span style="font-size:2rem;">${c.emoji}</span><span>${c.label}</span></button>`).join("")}
+          </div>
+          <div id="game-feedback" class="feedback-box hidden"></div>`;
+
+        board.querySelectorAll(".pick-option-btn").forEach((btn) => {
+          btn.onclick = () => {
+            const chosen = round.choices[Number(btn.dataset.idx)];
+            const fb = document.getElementById("game-feedback");
+            fb.classList.remove("hidden");
+            if (chosen.correct) {
+              AudioEngine.playCorrect();
+              addGameScore(15);
+              fb.className = "feedback-box feedback-good";
+              fb.textContent = "Tepat sekali! Kamu memilih perilaku yang benar (+15 poin).";
+              setTimeout(() => {
+                state.pickIndex += 1;
+                renderGameBoard();
+              }, 1100);
+            } else {
+              AudioEngine.playWrong();
+              fb.className = "feedback-box feedback-bad";
+              fb.textContent = "Itu belum sesuai aturan. Coba pilih yang lain ya!";
+            }
+          };
+        });
+      } else if (state.currentGame === "match") {
+        const shuffledRight = [...MATCH_PAIRS].sort((a, b) => a.right.localeCompare(b.right));
+        board.innerHTML = `
+          <h3>Permainan 3: Pasangkan Gambar / Kegiatan dengan Aturan</h3>
+          <p>Klik kegiatan di kiri, lalu klik pasangan aturan yang tepat di kanan.</p>
+          <div class="match-layout">
+            <div class="match-col">
+              ${MATCH_PAIRS.map((p) => {
+                const isMatched = state.matchedPairs.includes(p.id);
+                const isSelected = state.selectedMatchLeft === p.id;
+                return `<button class="match-btn match-left ${isMatched ? "matched" : ""} ${isSelected ? "selected" : ""}" data-id="${p.id}" ${isMatched ? "disabled" : ""} type="button">${p.left}</button>`;
+              }).join("")}
+            </div>
+            <div class="match-col">
+              ${shuffledRight.map((p) => {
+                const isMatched = state.matchedPairs.includes(p.id);
+                return `<button class="match-btn match-right ${isMatched ? "matched" : ""}" data-id="${p.id}" ${isMatched ? "disabled" : ""} type="button">${p.right}</button>`;
+              }).join("")}
+            </div>
+          </div>
+          <div id="game-feedback" class="feedback-box hidden"></div>`;
+
+        board.querySelectorAll(".match-left").forEach((btn) => {
+          btn.onclick = () => {
+            AudioEngine.playClick();
+            state.selectedMatchLeft = btn.dataset.id;
+            renderGameBoard();
+          };
+        });
+
+        board.querySelectorAll(".match-right").forEach((btn) => {
+          btn.onclick = () => {
+            const fb = document.getElementById("game-feedback");
+            if (!state.selectedMatchLeft) {
+              fb.classList.remove("hidden");
+              fb.className = "feedback-box feedback-bad";
+              fb.textContent = "Pilih dulu kegiatan di sebelah kiri ya!";
+              return;
+            }
+            if (state.selectedMatchLeft === btn.dataset.id) {
+              AudioEngine.playCorrect();
+              addGameScore(15);
+              state.matchedPairs.push(btn.dataset.id);
+              state.selectedMatchLeft = null;
+              renderGameBoard();
+              const fbAfter = document.getElementById("game-feedback");
+              fbAfter.classList.remove("hidden");
+              fbAfter.className = "feedback-box feedback-good";
+              fbAfter.textContent = state.matchedPairs.length === MATCH_PAIRS.length ? "Luar biasa! Semua pasangan aturan berhasil dicocokkan!" : "Pasangan cocok! (+15 poin)";
+            } else {
+              AudioEngine.playWrong();
+              fb.classList.remove("hidden");
+              fb.className = "feedback-box feedback-bad";
+              fb.textContent = "Pasangan belum cocok. Coba lagi!";
+            }
+          };
+        });
+      }
+    }
+
+    function startQuiz() {
+      state.quizIndex = 0;
+      state.quizCorrect = 0;
+      state.quizWrong = 0;
+      state.quizAnswers = [];
+      document.getElementById("quiz-result-view").classList.add("hidden");
+      document.getElementById("quiz-question-view").classList.remove("hidden");
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const qItem = QUIZ_QUESTIONS[state.quizIndex];
+      const letters = ["A", "B", "C", "D"];
+      document.getElementById("quiz-counter").textContent = `Soal ${state.quizIndex + 1} / ${QUIZ_QUESTIONS.length}`;
+      document.getElementById("quiz-score-live").textContent = `Benar: ${state.quizCorrect} | Salah: ${state.quizWrong}`;
+      document.getElementById("quiz-feedback").classList.add("hidden");
+      document.getElementById("btn-quiz-next").classList.add("hidden");
+
+      const card = document.getElementById("quiz-question-card");
+      card.innerHTML = `
+        <p class="quiz-question-text">${qItem.q}</p>
+        <div class="options-stack">
+          ${qItem.options.map((opt, i) => `<button class="option-btn" data-opt="${i}" type="button"><strong>${letters[i]}.</strong> ${opt}</button>`).join("")}
+        </div>`;
+
+      card.querySelectorAll(".option-btn").forEach((btn) => {
+        btn.onclick = () => {
+          const selectedIdx = Number(btn.dataset.opt);
+          const isCorrect = selectedIdx === qItem.answer;
+
+          card.querySelectorAll(".option-btn").forEach((ob, i) => {
+            ob.disabled = true;
+            if (i === qItem.answer) ob.classList.add("correct");
+            else if (i === selectedIdx && !isCorrect) ob.classList.add("wrong");
+          });
+
+          if (isCorrect) state.quizCorrect += 1;
+          else state.quizWrong += 1;
+          if (isCorrect) AudioEngine.playCorrect();
+          else AudioEngine.playWrong();
+
+          state.quizAnswers.push({ no: state.quizIndex + 1, selected: `${letters[selectedIdx]} (${qItem.options[selectedIdx]})`, correct: isCorrect });
+          document.getElementById("quiz-score-live").textContent = `Benar: ${state.quizCorrect} | Salah: ${state.quizWrong}`;
+
+          const fb = document.getElementById("quiz-feedback");
+          fb.classList.remove("hidden");
+          fb.className = `feedback-box ${isCorrect ? "feedback-good" : "feedback-bad"}`;
+          fb.innerHTML = `${isCorrect ? "🎉 Benar!" : "❌ Belum tepat."} ${qItem.explanation}`;
+
+          const nextBtn = document.getElementById("btn-quiz-next");
+          nextBtn.classList.remove("hidden");
+          nextBtn.textContent = state.quizIndex === QUIZ_QUESTIONS.length - 1 ? "Lihat Hasil Nilai 🏆" : "Soal Berikutnya ➡️";
+        };
+      });
+    }
+
+    function getPredicateAndMotivation(score) {
+      if (score >= 90) return { predicate: "Sangat Baik (A)", motivation: "Luar biasa! Kamu sudah sangat memahami aturan di sekolah. Terus pertahankan sikap disiplin dan tanggung jawabmu!" };
+      if (score >= 75) return { predicate: "Baik (B)", motivation: "Bagus sekali! Kamu sudah memahami sebagian besar aturan. Sedikit latihan lagi agar nilaimu semakin sempurna!" };
+      if (score >= 60) return { predicate: "Cukup (C)", motivation: "Usaha yang bagus! Ayo baca kembali materi dan ulangi kuis supaya makin paham tentang aturan sekolah." };
+      return { predicate: "Perlu Bimbingan (D)", motivation: "Jangan menyerah ya! Yuk pelajari lagi materi bersama Bapak/Ibu guru dan coba kembali. Kamu pasti bisa!" };
+    }
+
+    function finishQuiz() {
+      document.getElementById("quiz-question-view").classList.add("hidden");
+      document.getElementById("quiz-result-view").classList.remove("hidden");
+      const finalScore = Math.round((state.quizCorrect / QUIZ_QUESTIONS.length) * 100);
+      const { predicate, motivation } = getPredicateAndMotivation(finalScore);
+
+      document.getElementById("final-score-value").textContent = finalScore;
+      document.getElementById("final-correct-count").textContent = state.quizCorrect;
+      document.getElementById("final-wrong-count").textContent = state.quizWrong;
+      document.getElementById("final-predicate").textContent = predicate;
+      document.getElementById("final-motivation-box").textContent = `🌟 ${motivation}`;
+      syncPrintableReport(finalScore, predicate, motivation);
+    }
+
+    function renderReflection() {
+      const container = document.getElementById("reflection-questions");
+      container.innerHTML = REFLECTION_ITEMS.map(
+        (item) => `
+          <div class="reflection-item">
+            <p>${item.question}</p>
+            <div class="emoji-choices">
+              ${item.choices.map((c) => `<button class="emoji-btn ${state.reflections[item.id] === c.value ? "selected" : ""}" data-qid="${item.id}" data-val="${c.value}" type="button">${c.label}</button>`).join("")}
+            </div>
+          </div>`
+      ).join("");
+
+      container.querySelectorAll(".emoji-btn").forEach((btn) => {
+        btn.onclick = () => {
+          AudioEngine.playClick();
+          state.reflections[btn.dataset.qid] = btn.dataset.val;
+          renderReflection();
+        };
+      });
+    }
+
+    function saveReflection() {
+      AudioEngine.playCorrect();
+      const msg = document.getElementById("reflection-saved-msg");
+      msg.classList.remove("hidden");
+      msg.textContent = "✅ Refleksi pembelajaranmu telah tersimpan di perangkat ini. Terima kasih sudah jujur!";
+    }
+
+    function buildPayload() {
+      const finalScore = Math.round((state.quizCorrect / QUIZ_QUESTIONS.length) * 100);
+      const { predicate } = getPredicateAndMotivation(finalScore);
+      return {
+        studentName: state.studentName,
+        className: APP_CONFIG.className,
+        date: new Date().toLocaleString("id-ID"),
+        answers: state.quizAnswers.map((a) => `No.${a.no}: ${a.selected} (${a.correct ? "Benar" : "Salah"})`).join(" | "),
+        correctCount: state.quizCorrect,
+        wrongCount: state.quizWrong,
+        finalScore,
+        predicate,
+        reflection: JSON.stringify(state.reflections)
+      };
+    }
+
+    async function sendToSpreadsheet(sourceLabel = "Kuis & Refleksi") {
+      AudioEngine.playClick();
+      const statusBox = document.getElementById("sync-status-box");
+      if (statusBox) {
+        statusBox.classList.remove("hidden");
+        statusBox.textContent = `⏳ Mengirim data (${sourceLabel}) ke Google Spreadsheet...`;
+      }
+      const url = APP_CONFIG.googleAppsScriptWebAppUrl;
+      if (!url || url.includes("GANTI_DENGAN_URL_WEB_APP_ANDA")) {
+        alert("URL Google Apps Script Web App belum diisi pada APP_CONFIG.googleAppsScriptWebAppUrl.");
+        if (statusBox) statusBox.textContent = "⚠️ URL Google Apps Script belum dikonfigurasi.";
+        return;
+      }
+      try {
+        await fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(buildPayload()) });
+        if (statusBox) statusBox.textContent = "✅ Data berhasil dikirim ke Google Spreadsheet!";
+        else alert("✅ Hasil refleksi berhasil dikirim ke Google Spreadsheet!");
+      } catch (err) {
+        if (statusBox) statusBox.textContent = "❌ Gagal mengirim data. Periksa koneksi internet atau URL Web App.";
+      }
+    }
+
+    function syncPrintableReport(finalScore = 0, predicate = "-", motivation = "-") {
+      document.getElementById("print-student-name").textContent = state.studentName;
+      document.getElementById("print-date").textContent = new Date().toLocaleDateString("id-ID");
+      document.getElementById("print-score").textContent = finalScore;
+      document.getElementById("print-predicate").textContent = predicate;
+      document.getElementById("print-correct").textContent = state.quizCorrect;
+      document.getElementById("print-wrong").textContent = state.quizWrong;
+      document.getElementById("print-motivation").textContent = motivation;
+      document.getElementById("print-reflection-list").innerHTML = REFLECTION_ITEMS.map((item) => `<li>${item.question} — <strong>${state.reflections[item.id] || "Belum diisi"}</strong></li>`).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      updateSoundButtons();
+
+      document.getElementById("btn-music-toggle").addEventListener("click", () => {
+        AudioEngine.musicEnabled = !AudioEngine.musicEnabled;
+        if (AudioEngine.musicEnabled) {
+          AudioEngine.startBackgroundMusic();
+          AudioEngine.playClick();
+        } else {
+          AudioEngine.stopBackgroundMusic();
+        }
+        updateSoundButtons();
+      });
+
+      document.getElementById("btn-header-sound").addEventListener("click", () => {
+        const nextState = !(AudioEngine.soundEnabled && AudioEngine.musicEnabled);
+        AudioEngine.soundEnabled = nextState;
+        AudioEngine.musicEnabled = nextState;
+        if (nextState) {
+          AudioEngine.startBackgroundMusic();
+          AudioEngine.playClick();
+        } else {
+          AudioEngine.stopBackgroundMusic();
+        }
+        updateSoundButtons();
+      });
+
+      document.getElementById("btn-start-learning").addEventListener("click", () => {
+        const rawName = document.getElementById("student-name-input").value.trim();
+        state.studentName = rawName || "Siswa Kelas III";
+        document.getElementById("display-student-name").textContent = state.studentName;
+        document.getElementById("screen-splash").classList.add("hidden");
+        document.getElementById("app-shell").classList.remove("hidden");
+        if (AudioEngine.musicEnabled) AudioEngine.startBackgroundMusic();
+        showScreen("menu");
+      });
+
+      document.getElementById("btn-home-menu").addEventListener("click", () => showScreen("menu"));
+
+      document.querySelectorAll(".menu-card, [data-target]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const target = el.dataset.target;
+          if (!target) return;
+          showScreen(target);
+          if (target === "materials") renderMaterial(state.currentMaterialIndex);
+          if (target === "games") renderGameBoard();
+          if (target === "quiz") startQuiz();
+          if (target === "reflection") renderReflection();
+        });
+      });
+
+      document.querySelectorAll(".btn-back-menu").forEach((btn) => btn.addEventListener("click", () => showScreen("menu")));
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          AudioEngine.playClick();
+          renderMaterial(Number(btn.dataset.matIndex));
+        });
+      });
+
+      document.getElementById("btn-mat-prev").addEventListener("click", () => {
+        AudioEngine.playClick();
+        if (state.currentMaterialIndex > 0) renderMaterial(state.currentMaterialIndex - 1);
+      });
+
+      document.getElementById("btn-mat-next").addEventListener("click", () => {
+        AudioEngine.playClick();
+        if (state.currentMaterialIndex < MATERIALS.length - 1) renderMaterial(state.currentMaterialIndex + 1);
+        else {
+          showScreen("games");
+          renderGameBoard();
+        }
+      });
+
+      document.getElementById("btn-load-youtube").addEventListener("click", loadYouTubeVideo);
+
+      document.querySelectorAll(".btn-game").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          AudioEngine.playClick();
+          state.currentGame = btn.dataset.game;
+          state.selectedMatchLeft = null;
+          renderGameBoard();
+        });
+      });
+
+      document.getElementById("btn-quiz-next").addEventListener("click", () => {
+        AudioEngine.playClick();
+        if (state.quizIndex < QUIZ_QUESTIONS.length - 1) {
+          state.quizIndex += 1;
+          renderQuizQuestion();
+        } else {
+          finishQuiz();
+        }
+      });
+
+      document.getElementById("btn-retry-quiz").addEventListener("click", () => {
+        AudioEngine.playClick();
+        startQuiz();
+      });
+
+      document.getElementById("btn-send-spreadsheet").addEventListener("click", () => sendToSpreadsheet("Hasil Kuis"));
+      document.getElementById("btn-print-result").addEventListener("click", () => {
+        AudioEngine.playClick();
+        const finalScore = Math.round((state.quizCorrect / QUIZ_QUESTIONS.length) * 100);
+        const { predicate, motivation } = getPredicateAndMotivation(finalScore);
+        syncPrintableReport(finalScore, predicate, motivation);
+        window.print();
+      });
+
+      document.getElementById("btn-save-reflection").addEventListener("click", saveReflection);
+      document.getElementById("btn-send-reflection-sheet").addEventListener("click", () => sendToSpreadsheet("Refleksi"));
+
+      ["btn-open-docs-guide", "btn-open-docs-material", "btn-open-docs-result"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("click", openGoogleDocs);
+      });
+    });
+  </script>
+</body>
+</html>
